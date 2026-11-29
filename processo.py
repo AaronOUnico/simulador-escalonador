@@ -26,9 +26,6 @@ class Processo:
             self.tempo_restante = 0
             return False
 
-    def tempo_resposta(self):
-
-        pass
 
 
 if __name__ == "__main__":
