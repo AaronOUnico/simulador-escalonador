@@ -1,15 +1,15 @@
 class Processo:
     def __init__(self, pid, ci, surtos):
-        # Identificador do processo (1, 2, 3...)
+        
         self.pid = pid
-        self.ci = ci                      # Ciclo de clock de chegada
-        self.surtos = surtos            # Lista: [TCPU1, TES1, TCPU2, ...]
+        self.ci = ci                     
+        self.surtos = surtos            
 
-        self.indice_atual = 0             # Começa no primeiro surto (CPU)
-        self.tempo_restante = surtos[0]  # Tempo que falta no surto atual
-        self.estado = "NOVO"              # NOVO, PRONTO, EXECUTANDO, BLOQUEADO, FINALIZADO
+        self.indice_atual = 0             
+        self.tempo_restante = surtos[0]  
+        self.estado = "NOVO"              # NOVO, PRONTO, EXECUTANDO, BLOQUEADO, FINALIZAD
 
-        # Campos para as métricas do relatório
+        
         self.tempo_primeira_execucao = None
         self.tempo_termino = None
 
