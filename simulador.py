@@ -39,7 +39,7 @@ def escalonador_fcfs(lista_processos):
     clock = 0
     total_processos = len(lista_processos)
 
-    # cópia da lista para controlar quem ainda vai chjegar
+    
     nao_chegaram = list(lista_processos)
     fila_prontos = []
     bloqueados = []
@@ -106,7 +106,7 @@ def escalonador_round_robin(lista_processos, quantum):
             proc.estado = "PRONTO"
             fila_prontos.append(proc)
 
-        # se a CPU estiver livr, o próximo da fila será escolhido
+        
         if executando is None and fila_prontos:
             # pega o primeiro da lista de prontos
             executando = fila_prontos.pop(0)
@@ -174,7 +174,7 @@ if __name__ == '__main__':
 
     caminho_arquivo = Path(args.arquivo).resolve()
 
-    # Verifica se o arquivo existe
+   
     if not caminho_arquivo.is_file():
         print(f"Erro: arquivo não encontrado: {caminho_arquivo}")
         exit()
