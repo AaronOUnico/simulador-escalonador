@@ -20,7 +20,7 @@ def carregar_processos(caminho_arquivo):
         ci = int(parte_ci.strip())
 
         surtos = []
-        for valor in parte_surtos.split(","):
+        for valor in parte_surtos.split():
             surtos.append(int(valor.strip()))
 
         novo_processo = Processo(pid=pid_atual, ci=ci, surtos=surtos)
@@ -202,9 +202,10 @@ if __name__ == '__main__':
             algoritmo = "FCFS"
 
         elif opcao == "2":
+            quantum = int(input("Digita o quantum"))
             processos = carregar_processos(caminho_arquivo)
             finalizados, tempo_total = escalonador_round_robin(
-                processos, 5
+                processos, quantum
             )
             algoritmo = "Round Robin"
 
