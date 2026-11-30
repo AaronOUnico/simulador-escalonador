@@ -27,12 +27,12 @@ def carregar_processos(caminho_arquivo):
         processos.append(novo_processo)
         pid_atual += 1
 
-    # Agora a garantia de que a lista esteja ordenada por ordem de chegada (ci)
+   
 
     processos.sort(key=lambda p: p.ci)
     return processos
 
-# Primeiro a chegar, primeiro a ser servido
+
 
 
 def escalonador_fcfs(lista_processos):
@@ -52,7 +52,7 @@ def escalonador_fcfs(lista_processos):
             proc.estado = "PRONTO"
             fila_prontos.append(proc)
 
-        # se a CPU estiver livr, o próximo da fila será escolhido
+        
         if executando is None and fila_prontos:
             executando = fila_prontos.pop(0)
             executando.estado = "EXECUTANDO"
@@ -60,8 +60,7 @@ def escalonador_fcfs(lista_processos):
                 executando.tempo_primeira_execucao = clock
             print(f"[Ciclo {clock}] P{executando.pid} assumiu a CPU")
 
-        # Semrpe que um processo é bloqueado ele sai da CPU e ddeixa outro usá-la
-        # Um ciclo de clock é incrementado e esse processo vai ao fim da fila
+        
         ainda_bloqueados = []
         for proc in bloqueados:
             proc.tempo_restante -= 1
@@ -94,7 +93,7 @@ def escalonador_round_robin(lista_processos, quantum):
     clock = 0
     total_processos = len(lista_processos)
 
-    # cópia da lista para controlar quem ainda vai chjegar
+    
     nao_chegaram = list(lista_processos)
     fila_prontos = []
     bloqueados = []
@@ -117,8 +116,7 @@ def escalonador_round_robin(lista_processos, quantum):
                 executando.tempo_primeira_execucao = clock
             print(f"[Ciclo {clock}] P{executando.pid} assumiu a CPU")
 
-        # Semrpe que um processo é bloqueado ele sai da CPU e ddeixa outro usá-la
-        # Um ciclo de clock é incrementado e esse processo vai ao fim da fila
+       
         ainda_bloqueados = []
         for proc in bloqueados:
             proc.tempo_restante -= 1
